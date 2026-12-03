@@ -603,7 +603,7 @@ namespace CrossingTheWorld.TCCJapan
             if (!talking)
             {
                 Panel(new Rect(24,22,610,100));
-                GUI.Label(new Rect(46,34,561,34),"A cidade flutuante",titleStyle);
+                GUI.Label(new Rect(46,34,561,34),interior ? "JAPÃO / INTERIOR DO TEMPLO" : "JAPÃO / TEMPLO OKOIZUME",titleStyle);
                 GUI.Label(new Rect(46,74,560,41),Objective,objectiveStyle);
                 if(prizeAcquired && !rewardPresentation && !completionVisible)
                 {

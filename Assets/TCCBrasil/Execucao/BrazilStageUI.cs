@@ -70,7 +70,7 @@ namespace CrossingTheWorld.TCCBrazil
             if (stage.State != BrazilState.Dialogue)
             {
                 Panel(new Rect(24, 22, 610, 100));
-                Text(new Rect(46, 35, 558, 28), "BRASIL  /  RIO DE JANEIRO", phaseTitle, gold);
+                Text(new Rect(46, 35, 558, 28), (stage.State == BrazilState.Ready || stage.State == BrazilState.Countdown || stage.State == BrazilState.Playing || stage.State == BrazilState.Failed || stage.State == BrazilState.Reward) ? "BRASIL / DESAFIO DE EMBAIXADINHAS" : "BRASIL / RIO DE JANEIRO", phaseTitle, gold);
                 Text(new Rect(46, 72, 557, 42), stage.Objective, objective, Color.white);
                 // O placar substitui o cartão do prêmio durante as embaixadinhas.
                 // Desenhar os dois ao mesmo tempo causava sobreposição no canto direito.

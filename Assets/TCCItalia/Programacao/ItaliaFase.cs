@@ -162,7 +162,7 @@ public sealed partial class ItaliaFase : MonoBehaviour {
         preview=new RenderTexture(384,384,24,RenderTextureFormat.ARGB32);
         display.targetTexture=preview;display.enabled=won;reward.gameObject.SetActive(won);
     }
-    void OnDestroy(){if(toppingLayer)Destroy(toppingLayer);if(preview){if(display)display.targetTexture=null;preview.Release();Destroy(preview);}}
+    private ItaliaPizzaRaycast pizzaRaycast; private ItaliaPizzaRaycast PizzaRaycast => pizzaRaycast ?? (pizzaRaycast = new ItaliaPizzaRaycast(Board, Pie)); void OnDestroy(){pizzaRaycast?.Dispose();if(toppingLayer)Destroy(toppingLayer);if(preview){if(display)display.targetTexture=null;preview.Release();Destroy(preview);}}
     Bounds streetView;
     public void SetupStreetCamera(Bounds quay){
         streetView = quay;
@@ -255,7 +255,7 @@ public sealed partial class ItaliaFase : MonoBehaviour {
         label.font=GUI.skin.font;label.normal.textColor=new Color(.96f,.95f,.90f);
         label.hover=label.active=label.focused=label.normal;
         if(mode!=Mode.Result && mode!=Mode.Talk){
-            Panel(new Rect(14,14,455,101),interior?"ITÁLIA  /  Pizzaria de Marco":"ITÁLIA  /  Veneza, a cidade flutuante",Objective(),label);
+            Panel(new Rect(14,14,455,101),interior?"ITÁLIA / PIZZARIA DE MARCO":"ITÁLIA / VENEZA, A CIDADE FLUTUANTE",Objective(),label);
             if(won){Panel(new Rect(813,68,174,124),"","Ferrari F40 adquirida",label,true);Car(new Rect(847,77,106,69));}
         }
         if(mode==Mode.Explore){
@@ -295,7 +295,7 @@ public sealed partial class ItaliaFase : MonoBehaviour {
         var old=GUI.color;
         GUI.color=new Color(.055f,.09f,.105f,.96f);GUI.DrawTexture(rect,Texture2D.whiteTexture);
         GUI.color=new Color(.77f,.40f,.27f);GUI.DrawTexture(new Rect(rect.x,rect.y,4,rect.height),Texture2D.whiteTexture);
-        if(title!="")GUI.Label(new Rect(rect.x+6,rect.y+4,rect.width-12,30),title,style);
+        if(title!=""){var ts=new GUIStyle(style){fontStyle=FontStyle.Bold,wordWrap=false}; while(ts.fontSize>12 && ts.CalcSize(new GUIContent(title)).x>rect.width-24)ts.fontSize--; GUI.Label(new Rect(rect.x+6,rect.y+4,rect.width-12,30),title,ts);}
         GUI.color=old;
         float offset=bottom?rect.height-39:title==""?0:32;
         var bodyStyle=new GUIStyle(style){fontSize=rect.width<300?14:18};

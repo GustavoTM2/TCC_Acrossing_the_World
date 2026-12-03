@@ -34,7 +34,7 @@ public static class ExplorationSetup {
   if(!Physics.Raycast(spawn+Vector3.up*100,Vector3.down,out RaycastHit hit,200)) throw new InvalidOperationException("Chão não encontrado.");
   spawn.y=hit.point.y+.04f;
   var root=new GameObject("Exploracao_"+(japan?"Japao":"Italia"));
-  root.AddComponent<ExplorationStage>().title=japan?"A cidade flutuante":"ITÁLIA / Veneza, a cidade flutuante";
+  root.AddComponent<ExplorationStage>().title=japan?"JAPÃO / TEMPLO OKOIZUME":"ITÁLIA / VENEZA, A CIDADE FLUTUANTE";
   var player=Character(japan?"Kenji":"Sofia",spawn,root.transform);
   player.horizontalAxis=japan?Vector3.left:Vector3.forward;player.depthAxis=japan?Vector3.back:Vector3.left;
   player.visual.rotation=Quaternion.LookRotation(player.horizontalAxis);player.respawnBelowY=spawn.y-25;

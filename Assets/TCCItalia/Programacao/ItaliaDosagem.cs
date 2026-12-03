@@ -49,13 +49,13 @@ public sealed partial class ItaliaFase {
         if(!Input.GetMouseButton(0))return;
         Vector2 screen=Input.mousePosition;
 #endif
-        var point=new Vector2(1000f*screen.x/Screen.width,600f*(1f-screen.y/Screen.height));
+        var point=ItaliaPizzaRaycast.ScreenToCounter(screen);
         PourAt(point,Time.deltaTime);
     }
     void PourAt(Vector2 point,float elapsed){
         if(!Dosing || selectedTool!=step || mode!=Mode.Cook)return;
         Vector2 uv=new Vector2((point.x-Pie.x)/Pie.width,1f-(point.y-Pie.y)/Pie.height);
-        if((uv-new Vector2(.5f,.5f)).sqrMagnitude>.425f*.425f)return;
+        if((uv-new Vector2(.5f,.5f)).sqrMagnitude>.425f*.425f || !PizzaRaycast.HitsPizza(point))return;
         pouring=dispensed<100;
         dispensed=Mathf.Min(100,dispensed+elapsed*(step==1?26:22));
         applied[step]=Mathf.RoundToInt(dispensed);

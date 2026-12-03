@@ -2361,7 +2361,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26d6a8e2686c8684db1ab0cfde3bab82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrossingTheWorld.TCCExploration.ExplorationStage
-  title: A cidade flutuante
+  title: "JAP\u00C3O / TEMPLO OKOIZUME"
 --- !u!4 &1267599651
 Transform:
   m_ObjectHideFlags: 0
@@ -3601,7 +3601,7 @@ GameObject:
   - component: {fileID: 2038770070}
   - component: {fileID: 2038770069}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: Piso_Patio_Templo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

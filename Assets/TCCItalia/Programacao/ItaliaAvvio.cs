@@ -58,7 +58,7 @@ public sealed class ItaliaAvvio : MonoBehaviour {
     void CompleteCanal(GameObject[] roots){
         var scenery = new GameObject("Margens do canal").transform;
         scenery.SetParent(parent, false);
-        var masonry = roots.First(o => o.name == "Cube").GetComponentInChildren<Renderer>().sharedMaterial;
+        var masonry = roots.First(o => o.name == "Margem_Canal_Principal" || o.name == "Cube").GetComponentInChildren<Renderer>().sharedMaterial;
         void Quay(string label, Vector3 low, Vector3 high){
             var block = GameObject.CreatePrimitive(PrimitiveType.Cube);
             block.name = label;
@@ -214,7 +214,7 @@ public sealed class ItaliaAvvio : MonoBehaviour {
             stage.cameraFase=scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<Camera>()).First(c=>c.CompareTag("MainCamera"));
             if(interior)stage.cameraFase.transform.rotation=Quaternion.Euler(28,17,0);
             else {
-                var quay = streetObjects.FirstOrDefault(o => o.name == "Cube");
+                var quay = streetObjects.FirstOrDefault(o => o.name == "Margem_Canal_Principal" || o.name == "Cube");
                 var surface = quay ? quay.GetComponentInChildren<Renderer>() : null;
                 stage.SetupStreetCamera(surface ? surface.bounds : stage.area);
             }

@@ -110,7 +110,7 @@ public sealed partial class ItaliaFase {
         }
         GUI.DrawTexture(new Rect(0,0,1000,600),counterArt,ScaleMode.StretchToFill);
         Card(new Rect(34,19,550,79),Paper);
-        Letter(new Rect(46,22,525,28),"PIZZARIA DI MARCO",17,Green,true);
+        Letter(new Rect(46,22,525,28),"ITÁLIA / PIZZARIA DE MARCO",17,Green,true);
         Letter(new Rect(46,46,525,43),RecipeName+"  ·  "+SliceCount+" fatias",27,Ink,true);
         Card(new Rect(612,33,137,48),Green);
         int remaining=Mathf.Max(0,Mathf.CeilToInt(deadline-Time.time));
@@ -197,14 +197,14 @@ public sealed partial class ItaliaFase {
             Card(new Rect((i*311+156)%950,y+2,2,71),new Color32(146,100,65,255),0);
         }
         Card(new Rect(0,0,1000,83),Green,0);
-        Letter(new Rect(22,10,320,60),mode==Mode.Pack?"Embalagem":"Corte da pizza",29,Paper,true);
+        Letter(new Rect(22,10,320,60),mode==Mode.Pack?"ITÁLIA / EMBALAGEM":"ITÁLIA / CORTE DA PIZZA",21,Paper,true);
         Letter(new Rect(360,10,425,60),RecipeName+"  ·  "+SliceCount+" fatias",23,Paper);
         int seconds=Mathf.Max(0,Mathf.CeilToInt(deadline-Time.time));
         Letter(new Rect(834,10,130,60),string.Format("{0}:{1:00}",seconds/60,seconds%60),27,Paper,true);
         Card(new Rect(516,163,365,365),new Color32(125,84,60,255),7);
         Card(new Rect(515,95,355,72),new Color32(150,99,61,255),8);
         Card(new Rect(521,100,343,61),new Color32(218,177,127,255),6);
-        Letter(new Rect(542,108,300,39),"PIZZARIA DI MARCO",18,Ink,true);
+        Letter(new Rect(542,108,300,39),"PIZZARIA DE MARCO",18,Ink,true);
         Card(BoxBase,new Color32(143,92,56,255),5);
         Card(new Rect(515,160,355,355),new Color32(223,183,137,255),4);
         Card(new Rect(525,170,335,335),new Color32(250,235,204,255),4);
@@ -273,7 +273,7 @@ public sealed partial class ItaliaFase {
                     else{selectedTool=-1;drag=i;}
                     e.Use();break;}
             }
-            if(drag<0 && ReadyForOven && Board.Contains(e.mousePosition)){drag=WholePizza;e.Use();}
+            if(drag<0 && ReadyForOven && Board.Contains(e.mousePosition) && PizzaRaycast.HitsBoard(e.mousePosition)){drag=WholePizza;e.Use();}
         }
         if(drag<0)return;
         var icon=new Rect(e.mousePosition.x-40,e.mousePosition.y-40,80,80);
@@ -286,7 +286,7 @@ public sealed partial class ItaliaFase {
     void DropIngredient(int id,Vector2 point){
         if(mode!=Mode.Cook)return;
         if(id==WholePizza){if(ReadyForOven && Oven.Contains(point))PutInOven();return;}
-        if(!Board.Contains(point))return;
+        if(!Board.Contains(point) || !PizzaRaycast.HitsBoard(point))return;
         if(id!=step){errors+=2;notice="Ingrediente trocado (−2). Confira o pedido.";return;}
         if(Dosing)return;
         if(step>0 && Vector2.Distance(point,TargetPoint(portion))>TargetRadius){

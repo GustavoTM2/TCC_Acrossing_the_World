@@ -29,7 +29,7 @@ namespace CrossingTheWorld.TCCBrazil
             GUI.color = new Color(0.04f, 0.13f, 0.18f, 0.85f);
             GUI.DrawTexture(new Rect(24, 24, 594, 104), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(42, 34, 555, 30), "BRASIL — RAÍZES TROPICAIS", title);
+            GUI.Label(new Rect(42, 34, 555, 30), "BRASIL / RIO DE JANEIRO", title);
             GUI.Label(new Rect(42, 73, 555, 48), "Explore a praia. A/D: lados • W/S: fundo/frente\nVocê também pode usar as setas do teclado.", controls);
             // Restauro as configurações para não alterar outras partes da interface.
             GUI.matrix = previous;

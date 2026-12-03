@@ -199,7 +199,18 @@ namespace CrossingTheWorld.TCCAudio
                 GUI.color=accent;
                 GUI.DrawTexture(new Rect(302,90,596,5),Texture2D.whiteTexture);
                 GUI.color=Color.white;
-                GUI.Label(new Rect(326,112,548,55),countryName+"  /  MENU DA FASE",heading);
+                GUI.Label(new Rect(326,105,548,35),"MENU DA FASE",heading);
+                string phaseName = countryName;
+                string activePath = SceneManager.GetActiveScene().path;
+                if(country==0) phaseName = activePath.Contains("Interior") ? "EGITO / INTERIOR DA PIRÂMIDE" : "EGITO / AREIAS DO TEMPO";
+                else if(country==1)
+                {
+                    var brazil = FindAnyObjectByType<BrazilStage>();
+                    phaseName = brazil!=null && (brazil.State==BrazilState.Ready || brazil.State==BrazilState.Countdown || brazil.State==BrazilState.Playing || brazil.State==BrazilState.Failed || brazil.State==BrazilState.Reward) ? "BRASIL / DESAFIO DE EMBAIXADINHAS" : "BRASIL / RIO DE JANEIRO";
+                }
+                else if(country==2) phaseName = activePath.Contains("RESTAURANTE") ? "ITÁLIA / PIZZARIA DE MARCO" : "ITÁLIA / VENEZA, A CIDADE FLUTUANTE";
+                else if(country==3) phaseName = activePath.Contains("INTERIOR") ? "JAPÃO / INTERIOR DO TEMPLO" : "JAPÃO / TEMPLO OKOIZUME";
+                GUI.Label(new Rect(326,143,548,29),phaseName,new GUIStyle(text){fontSize=18,fontStyle=FontStyle.Bold});
                 GUI.Label(new Rect(344,185,512,31),"VOLUME",text);
                 float value=GUI.HorizontalSlider(new Rect(388,231,424,24),AudioListener.volume,0f,1f);
                 if(Mathf.Abs(value-AudioListener.volume)>.002f)AdjustVolume(value);

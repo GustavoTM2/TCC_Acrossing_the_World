@@ -124,7 +124,7 @@ namespace CrossingTheWorld.TCCEgypt
                 if (!stage.DialogueIsOpen)
                 {
                     Panel(new Rect(24, 22, 610, 100));
-                    GUI.Label(new Rect(46, 35, 558, 24), "EGITO  /  AREIAS DO TEMPO", speaker);
+                    GUI.Label(new Rect(46, 35, 558, 24), stage.interior ? "EGITO / INTERIOR DA PIRÂMIDE" : "EGITO / AREIAS DO TEMPO", speaker);
                     GUIStyle objectiveStyle = new GUIStyle(body) { fontSize = 18 };
                     GUI.Label(new Rect(46, 72, 557, 42), objective, objectiveStyle);
                     if (EgyptStage.Progress.HasScarab && !stage.CompletionIsOpen)
