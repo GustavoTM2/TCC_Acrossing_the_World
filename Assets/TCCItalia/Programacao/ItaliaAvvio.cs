@@ -136,25 +136,50 @@ public sealed class ItaliaAvvio : MonoBehaviour {
                 }
                 Physics.SyncTransforms();
                 stage.restaurantWalkArea = floorObj.GetComponent<BoxCollider>().bounds;
-                // Mesas e cadeiras mantêm colisão; objetos decorativos pequenos não
-                // devem funcionar como obstáculos invisíveis no caminho.
-                // Rebuild only physical obstacles from visible furniture geometry.
+                // Desativa colisores antigos que podiam fechar corredores inteiros.
+                // Reconstrói apenas os móveis sólidos, respeitando a malha, rotação
+                // e escala efetivas de cada instância do cenário remodelado.
                 var props = roots.SelectMany(o => o.GetComponentsInChildren<Collider>(true)).ToArray();
                 foreach(var c in props){
                     if(!c || c.isTrigger || c.gameObject == floorObj) continue;
                     c.enabled = false;
                 }
-                foreach(var r in roots.SelectMany(o => o.GetComponentsInChildren<MeshRenderer>())){
-                    if(!r.enabled) continue;
-                    var n=r.name.ToLowerInvariant();
-                    if(!(n.Contains("table") || n.Contains("chair") || n.Contains("counter") || n.Contains("sofa") || n.Contains("stool"))) continue;
-                    var b=r.bounds;
-                    if(b.size.x<.15f || b.size.z<.15f || b.max.y<floor+.2f || b.min.y>floor+1.3f) continue;
-                    var obstacle=new GameObject("Furniture collision - "+r.name);
-                    obstacle.transform.SetParent(parent);
-                    obstacle.transform.position=b.center;
-                    obstacle.AddComponent<BoxCollider>().size=b.size;
+
+                bool IsFurniture(Transform t){
+                    for(var node=t; node; node=node.parent){
+                        var name=node.name.ToLowerInvariant();
+                        if(name.StartsWith("dinner_counter") || name.StartsWith("dinner_stand")
+                            || name.StartsWith("dinner_chair") || name.StartsWith("dinner_table")
+                            || name.StartsWith("freezer") || name.StartsWith("bar_stool")
+                            || name.StartsWith("stool") || name.StartsWith("sofa"))
+                            return true;
+                        // Utensílios e alimentos sobre as mesas não viram obstáculos.
+                        if(name.StartsWith("diner_table") || name.StartsWith("utens")) return false;
+                    }
+                    return false;
                 }
+
+                var solids = roots.SelectMany(o => o.GetComponentsInChildren<MeshFilter>())
+                    .Where(f => f.sharedMesh && IsFurniture(f.transform)).Distinct().ToArray();
+                int furnitureColliders=0;
+                foreach(var filter in solids){
+                    var renderer=filter.GetComponent<MeshRenderer>();
+                    if(!renderer || !renderer.enabled || !filter.gameObject.activeInHierarchy) continue;
+                    var bounds=renderer.bounds;
+                    // A superfície deve estar na faixa vertical alcançável pela Sofia.
+                    if(bounds.max.y < floor+.025f || bounds.min.y > floor+1.75f) continue;
+                    var collider=filter.GetComponents<MeshCollider>()
+                        .FirstOrDefault(c => !c.isTrigger && !c.convex && c.sharedMesh==filter.sharedMesh);
+                    if(!collider) {
+                        collider=filter.gameObject.AddComponent<MeshCollider>();
+                        collider.sharedMesh=filter.sharedMesh;
+                    }
+                    collider.isTrigger=false;
+                    collider.enabled=true;
+                    furnitureColliders++;
+                }
+                Physics.SyncTransforms();
+                Debug.Log("[Italia] Colisores sólidos do mobiliário: "+furnitureColliders);
             }
             if(interior){
                 var walls = new System.Collections.Generic.List<Collider>();
