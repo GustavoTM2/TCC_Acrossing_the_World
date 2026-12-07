@@ -94,6 +94,10 @@ public sealed partial class ItaliaFase : MonoBehaviour {
             if(x==0 && z==0)waitForMovementRelease=false;
             x=z=0;
         }
+        if(interior && mode==Mode.Explore && !EgyptSceneTransition.IsBusy){
+            ReadRestaurantCamera();
+            if(restaurantInspect!=0){x=z=0;act=false;}
+        }else restaurantInspect=0;
         UpdateStage(x,z,act);
     }
     void UpdateStage(float x,float z,bool act){
@@ -198,16 +202,7 @@ public sealed partial class ItaliaFase : MonoBehaviour {
             focus.z = Mathf.Clamp(focus.z, area.min.z + unit, bridge.max.z - 2.2f * unit);
             return LimitStreetView(focus + Vector3.up * unit - cameraFase.transform.forward * (8f * unit));
         }
-        var restaurantFocus = player.position + Vector3.up * 1.1f;
-        var desired = player.position + new Vector3(-1.05f,3.15f,-4.1f);
-        var offset = desired - restaurantFocus;
-        float distance = offset.magnitude;
-        var direction = offset / distance;
-        foreach(var wall in restaurantCameraWalls){
-            if(!wall || !wall.enabled) continue;
-            if(wall.Raycast(new Ray(restaurantFocus,direction),out var hit,distance)) distance=Mathf.Min(distance,Mathf.Max(.05f,hit.distance-.3f));
-        }
-        return restaurantFocus + direction * distance;
+        return RestaurantCameraPosition();
     }
     void Begin(){serviceRemaining=120f;order=0;PrepareOrder();}
     void PrepareOrder(){ResetRecipe();step=errors=ovenPenalty=0;bakeFeedback="";drag=-1;notice="";deadline=Time.time+3.5f;mode=Mode.Count;}
@@ -254,11 +249,27 @@ public sealed partial class ItaliaFase : MonoBehaviour {
         var label=new GUIStyle(GUIStyle.none){alignment=TextAnchor.MiddleCenter,wordWrap=true,fontSize=19,padding=new RectOffset(10,10,5,5)};
         label.font=GUI.skin.font;label.normal.textColor=new Color(.96f,.95f,.90f);
         label.hover=label.active=label.focused=label.normal;
+        if(interior && mode==Mode.Explore && restaurantInspect!=0){
+            string title=restaurantInspect==1?"TVs do restaurante":restaurantInspect==2?"Quadro da corrida":"Quadro da equipe";
+            Panel(new Rect(250,518,500,62),title,"Solte a tecla para voltar à exploração.",label);
+            GUI.matrix=old;
+            return;
+        }
         if(mode!=Mode.Result && mode!=Mode.Talk){
             Panel(new Rect(14,14,455,101),interior?"ITÁLIA / PIZZARIA DE MARCO":"ITÁLIA / VENEZA, A CIDADE FLUTUANTE",Objective(),label);
             if(won){Panel(new Rect(813,68,174,124),"","Ferrari F40 adquirida",label,true);Car(new Rect(847,77,106,69));}
         }
         if(mode==Mode.Explore){
+            if(interior){
+                StageControlPanel.Draw(new Rect(14,380,310,204),new Color(.82f,.43f,.29f),
+                    new StageControlPanel.Control("A / D","Esquerda / direita"),
+                    new StageControlPanel.Control("S / W","Cima / baixo"),
+                    new StageControlPanel.Control("E / Enter","Interagir"),
+                    new StageControlPanel.Control("Mouse dir.","Segure e gire a câmera"),
+                    new StageControlPanel.Control("1 / 2 / 3","Segure: TVs / quadros"),
+                    new StageControlPanel.Control("R","Centralizar câmera"),
+                    new StageControlPanel.Control("Esc","Menu da fase"));
+            }else
             StageControlPanel.Draw(new Rect(14,430,284,154),
                 new Color(.82f,.43f,.29f),
                 new StageControlPanel.Control("A / D", "Esquerda / direita"),
